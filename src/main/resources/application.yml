@@ -8,10 +8,14 @@ server:
 spring:
   application:
     name: bls-java-server
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
   datasource:
-    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:bls_kox}?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
-    username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD:root}
+    url: jdbc:mysql://117.72.118.165:3306/kox?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: xl010520
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 20
@@ -21,9 +25,9 @@ spring:
       max-lifetime: 1800000
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:}
+      host: 117.72.118.165
+      port: 6379
+      password: 'Redis_9xKp@2026#q7Lm!38'
       database: 0
       timeout: 5000ms
       lettuce:
@@ -41,18 +45,15 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: auto
-      logic-delete-field: deleted
-      logic-delete-value: 1
-      logic-not-delete-value: 0
 
 jwt:
-  secret: ${JWT_SECRET:CHANGE_ME_PLEASE_USE_A_RANDOM_STRING_AT_LEAST_32_CHARS}
+  secret: f7c8a1b293e4d576809213456789abcdef0123456789abcdef
   access-token-expiration: 900
   refresh-token-expiration: 604800
   issuer: bls-kox
 
 api:
-  sign-secret: ${API_SIGN_SECRET:CHANGE_ME_API_SIGN_SECRET}
+  sign-secret: CHANGE_ME_API_SIGN_SECRET
 
 file:
   upload:
@@ -61,11 +62,11 @@ file:
     allowed-mime-types: image/jpeg,image/png,image/gif,image/webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/csv,application/json,application/zip
 
 minio:
-  enabled: ${MINIO_ENABLED:false}
-  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
-  access-key: ${MINIO_ACCESS_KEY:minioadmin}
-  secret-key: ${MINIO_SECRET_KEY:minioadmin}
-  bucket: ${MINIO_BUCKET:bls-kox}
+  enabled: false
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket: bls-kox
 
 logging:
   level:
@@ -89,10 +90,10 @@ management:
       show-details: when-authorized
 
 springdoc:
-  swagger-ui:
-    path: /api/docs
   api-docs:
     path: /api/openapi.json
 
 knife4j:
   enable: true
+  setting:
+    language: zh_cn
