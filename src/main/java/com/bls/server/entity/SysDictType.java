@@ -12,10 +12,11 @@ public class SysDictType {
     @TableId(value = "dict_type_id", type = IdType.ASSIGN_ID)
     private String dictTypeId;
 
-    private String tenantId;
     private String dictName;
     private String dictType;
     private String status;
+    private String remark;
+    private String tenantId;
 
     @TableLogic
     private Integer deleted;
@@ -25,8 +26,4 @@ public class SysDictType {
 
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
-
-    private String createBy;
-    private String updateBy;
-    private String remark;
 }
